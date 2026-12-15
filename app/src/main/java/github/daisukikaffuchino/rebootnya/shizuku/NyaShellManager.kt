@@ -36,21 +36,23 @@ object NyaShellManager {
         if (!shizukuUtil.checkShizukuPermission() || mService != null) return
         userServiceConnection = object : ServiceConnection {
             override fun onServiceConnected(componentName: ComponentName, binder: IBinder?) {
-                callback.onResult(0, null)
-
                 val res = StringBuilder()
                 res.append("onServiceConnected: ").append(componentName.className).append('\n')
 
-                if (binder != null && binder.pingBinder())
+                if (binder != null && binder.pingBinder()) {
                     mService = IShellService.Stub.asInterface(binder)
-                else
+                    callback.onResult(0, null)
+                } else {
+                    mService = null
                     res.append("invalid binder for ").append(componentName).append(" received")
+                    callback.onResult(-1, "invalid binder")
+                }
 
                 Log.i(TAG, res.toString().trim())
-
             }
 
             override fun onServiceDisconnected(componentName: ComponentName) {
+                mService = null
                 Log.i(TAG, "onServiceDisconnected: \n" + componentName.className)
             }
         }

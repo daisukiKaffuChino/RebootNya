@@ -83,4 +83,10 @@
     <string name="open_source_license">Open Source License</string>
     <string name="enter_content">Enter content…</string>
     <string name="tile_power_menu">Power Menu</string>
+    <string name="soft_reboot_method">Soft reboot method</string>
+    <string name="soft_reboot_method_zygote">Zygote (Default)</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU emulated</string>
+    <string name="about_soft_reboot_method">About soft reboot methods</string>
+    <string name="about_soft_reboot_method_content">"All methods reset Android RescueParty boot-failure counters before restarting. For Zygote and SurfaceFlinger, RebootNya also checks lspd (LSPosed/Vector) liveness and re-arms paused standalone Zygisk monitors (Zygisk Next, NeoZygisk, ReZygisk) if enabled.\n\n• Zygote (Default): Performs a staged stop and restart of zygote after system_server exits cleanly while keeping the display compositor running (fast and safer on foldables).\n\n• SurfaceFlinger: Stops zygote cleanly, then restarts surfaceflinger (cascading to zygote via init). Useful when zygote hooks (e.g. Zygisk/LSPosed/Vector) or graphics surfaces fail to recover with a zygote-only restart.\n\n• KernelSU emulated: Invokes ksud soft-reboot (available on KernelSU-Next and compatible forks) to replay module lifecycle stages (emulated-soft-reboot, post-fs-data, services) across stop/start. Falls back to staged Zygote if unavailable or if ksud fails. Note: stop/start may disable secondary cover displays on some foldables until a full reboot."</string>
 </resources>

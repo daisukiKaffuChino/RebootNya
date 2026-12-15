@@ -29,6 +29,16 @@
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/advanced">
+        <github.daisukikaffuchino.rebootnya.preference.IntegerSimpleMenuPreference
+            app:defaultValue="1"
+            app:entries="@array/soft_reboot_method"
+            app:entryValues="@array/soft_reboot_method_value"
+            app:key="soft_reboot_method"
+            app:summary="%s"
+            app:title="@string/soft_reboot_method" />
+        <Preference
+            app:key="soft_reboot_method_info"
+            app:title="@string/about_soft_reboot_method" />
         <github.daisukikaffuchino.rebootnya.preference.EditTextPreference
             app:key="edit_text"
             app:selectable="false" />

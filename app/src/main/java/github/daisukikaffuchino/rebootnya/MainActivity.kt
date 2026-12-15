@@ -69,10 +69,16 @@ class MainActivity : BaseActivity() {
         val binding: ActivityMainBinding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.getRoot())
 
-        if(!NyaSettings.preferences.getBoolean("isShortcutCreated",false)){
-            val shortcutHelper= ShortcutHelper(this)
+        val shortcutVersion = NyaSettings.preferences.getInt("shortcutVersion", 0)
+        if (!NyaSettings.preferences.getBoolean("isShortcutCreated", false) ||
+            shortcutVersion < ShortcutHelper.SHORTCUT_SCHEMA_VERSION
+        ) {
+            val shortcutHelper = ShortcutHelper(this)
             shortcutHelper.setDynamicShortcuts(shortcutHelper.items)
-            NyaSettings.preferences.edit { putBoolean("isShortcutCreated", true) }
+            NyaSettings.preferences.edit {
+                putBoolean("isShortcutCreated", true)
+                putInt("shortcutVersion", ShortcutHelper.SHORTCUT_SCHEMA_VERSION)
+            }
         }
 
         handleIntent(intent)
