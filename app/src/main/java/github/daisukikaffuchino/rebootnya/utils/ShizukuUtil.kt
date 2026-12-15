@@ -72,16 +72,31 @@ class ShizukuUtil(private val context: Context) {
 
     fun runShizukuCommand(cmd: Array<String?>, checkUid: Boolean): Int {
         val cmdString = cmd.joinToString(" ")
-        if (checkUid && Shizuku.getUid() == 2000) Toast.makeText(
-            context,
-            R.string.shizuku_permission_insufficient,
-            Toast.LENGTH_SHORT
-        ).show()
+        return runShizukuInternal(cmd, cmdString, checkUid)
+    }
+
+    fun runShizukuShellCommand(script: String, checkUid: Boolean): Int {
+        return runShizukuInternal(arrayOf("sh", "-c", script), script, checkUid)
+    }
+
+    private fun runShizukuInternal(
+        processCmd: Array<String?>,
+        serviceCmd: String,
+        checkUid: Boolean
+    ): Int {
+        if (checkUid && Shizuku.getUid() == 2000) {
+            Toast.makeText(
+                context,
+                R.string.shizuku_permission_insufficient,
+                Toast.LENGTH_SHORT
+            ).show()
+            return -1
+        }
 
         val mode = NyaSettings.getShizukuShellMode()
         when (mode) {
             NyaSettings.MODE.PROCESS -> {
-                val exitCode = shizukuProcess(cmd)
+                val exitCode = shizukuProcess(processCmd)
                 if (exitCode != 0) Toast.makeText(
                     context,
                     R.string.exec_fail,
@@ -100,7 +115,7 @@ class ShizukuUtil(private val context: Context) {
                     ).show()
                     return -2
                 }
-                return executeCommandSync(cmdString)
+                return executeCommandSync(serviceCmd)
             }
         }
 

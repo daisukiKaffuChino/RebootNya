@@ -32,6 +32,7 @@ import github.daisukikaffuchino.rebootnya.shizuku.NyaShellManager
 import github.daisukikaffuchino.rebootnya.utils.NyaSettings
 import github.daisukikaffuchino.rebootnya.utils.RootUtil
 import github.daisukikaffuchino.rebootnya.utils.ShizukuUtil
+import github.daisukikaffuchino.rebootnya.utils.SoftRebootHelper
 import github.daisukikaffuchino.rebootnya.utils.isSamsung
 import kotlin.system.exitProcess
 
@@ -130,8 +131,11 @@ class HomeFragment : DialogFragment() {
 
         intent.getStringExtra(EXTRA_ACTION_ITEM)?.let { displayName ->
             Handler(Looper.getMainLooper()).postDelayed({
+                if (!isAdded) return@postDelayed
                 doAction(ListItemEnum.fromDisplayName(displayName))
-                dismiss()
+                if (isAdded) {
+                    dismissAllowingStateLoss()
+                }
             }, 1000)
         }
 
@@ -261,7 +265,9 @@ class HomeFragment : DialogFragment() {
         when (listItemEnum) {
             ListItemEnum.LOCK_SCREEN -> runRootCommand("input keyevent KEYCODE_POWER")
             ListItemEnum.REBOOT -> runRootCommand("svc power reboot")
-            ListItemEnum.SOFT_REBOOT -> runRootCommand("setprop ctl.restart zygote")
+            ListItemEnum.SOFT_REBOOT -> runRootCommand(
+                SoftRebootHelper.buildCommand(NyaSettings.getSoftRebootMethod())
+            )
             ListItemEnum.SYSTEM_UI -> runRootCommand("pkill -f com.android.systemui")
             ListItemEnum.RECOVERY -> runRootCommand("svc power reboot recovery")
             ListItemEnum.BOOTLOADER -> runRootCommand("svc power reboot bootloader")
@@ -294,10 +300,15 @@ class HomeFragment : DialogFragment() {
             }
 
             ListItemEnum.REBOOT -> shizukuUtil.shizukuReboot(null)
-            ListItemEnum.SOFT_REBOOT -> shizukuUtil.runShizukuCommand(
-                arrayOf("setprop", "ctl.restart", "zygote"),
-                true
-            )
+            ListItemEnum.SOFT_REBOOT -> {
+                val exitCode = shizukuUtil.runShizukuShellCommand(
+                    SoftRebootHelper.buildCommand(NyaSettings.getSoftRebootMethod()),
+                    true
+                )
+                if (exitCode == 0) {
+                    dismiss()
+                }
+            }
 
             ListItemEnum.SYSTEM_UI -> {
                 val stopUiCode = shizukuUtil.runShizukuCommand(

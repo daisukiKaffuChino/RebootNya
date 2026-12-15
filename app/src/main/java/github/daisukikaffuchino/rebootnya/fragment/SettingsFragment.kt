@@ -49,6 +49,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private lateinit var workModePreference: IntegerSimpleMenuPreference
     private lateinit var shellModePreference: IntegerSimpleMenuPreference
     private lateinit var userServiceInfoPreference: Preference
+    private lateinit var softRebootMethodInfoPreference: Preference
     private lateinit var devicePolicyPreference: Preference
     private lateinit var hideUnavailableOptionsPreference: TwoStatePreference
     private lateinit var dynamicColorPreference: TwoStatePreference
@@ -77,6 +78,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         workModePreference = findPreference("work_mode")!!
         shellModePreference = findPreference("shizuku_shell_mode")!!
         userServiceInfoPreference = findPreference("user_service_mode_info")!!
+        softRebootMethodInfoPreference = findPreference("soft_reboot_method_info")!!
         devicePolicyPreference = findPreference("device_policy")!!
         hideUnavailableOptionsPreference = findPreference("hide_unavailable_options")!!
         dynamicColorPreference = findPreference("dynamic_color")!!
@@ -113,6 +115,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 .show()
             true
         }
+
+        softRebootMethodInfoPreference.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                MaterialAlertDialogBuilder(context)
+                    .setTitle(R.string.about_soft_reboot_method)
+                    .setMessage(R.string.about_soft_reboot_method_content)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show()
+                true
+            }
 
         devicePolicyPreference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
             (activity as? SettingsActivity)?.openDevicePolicyFragment()
@@ -169,17 +181,12 @@ class SettingsFragment : PreferenceFragmentCompat() {
         setupLocalePreference()
 
         pinShortcutsPreference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
+            val shortcutHelper = ShortcutHelper(context)
+            val shortcutItems = shortcutHelper.items
             MaterialAlertDialogBuilder(context)
                 .setTitle(R.string.request_pin_shortcuts)
-                .setItems(
-                    arrayOf(
-                        getString(R.string.lock_screen),
-                        getString(R.string.power_off),
-                        getString(R.string.reboot)
-                    )
-                ) { _, i ->
-                    val shortcutHelper = ShortcutHelper(context)
-                    shortcutHelper.requestPinShortcut(shortcutHelper.items[i])
+                .setItems(shortcutItems.map { it.shortLabel }.toTypedArray()) { _, i ->
+                    shortcutHelper.requestPinShortcut(shortcutItems[i])
                 }
                 .show()
             true
@@ -187,7 +194,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
         clearShortcutsPreference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
             ShortcutManagerCompat.removeAllDynamicShortcuts(context)
-            NyaSettings.preferences.edit { putBoolean("isShortcutCreated", false) }
+            NyaSettings.preferences.edit {
+                putBoolean("isShortcutCreated", false)
+                putInt("shortcutVersion", 0)
+            }
             Toast.makeText(context, R.string.cleared, Toast.LENGTH_SHORT).show()
             true
         }

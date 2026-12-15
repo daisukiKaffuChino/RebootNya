@@ -41,4 +41,16 @@
         <item>1</item>
         <item>2</item>
     </integer-array>
+
+    <string-array name="soft_reboot_method">
+        <item>@string/soft_reboot_method_zygote</item>
+        <item>@string/soft_reboot_method_surfaceflinger</item>
+        <item>@string/soft_reboot_method_ksu_emulated</item>
+    </string-array>
+
+    <integer-array name="soft_reboot_method_value">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </integer-array>
 </resources>

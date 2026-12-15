@@ -81,4 +81,10 @@
     <string name="tile_already_added">瓷贴已添加</string>
     <string name="tile_add_cancelled">未添加瓷贴</string>
     <string name="tile_add_failed">添加瓷贴失败</string>
+    <string name="soft_reboot_method">软重启方式</string>
+    <string name="soft_reboot_method_zygote">Zygote（默认）</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU 模拟软重启</string>
+    <string name="about_soft_reboot_method">关于软重启方式</string>
+    <string name="about_soft_reboot_method_content">"所有方式都会在重启前重置 Android RescueParty 崩溃计数。使用 Zygote 与 SurfaceFlinger 方式时，还会确认 lspd（LSPosed/Vector）存活并尝试重新唤醒已暂停的独立 Zygisk 守护（Zygisk Next、NeoZygisk、ReZygisk）。\n\n• Zygote（默认）：等待旧 system_server 退出后分阶段重启 zygote 服务。速度快且保持显示合成器存活（对折叠屏更安全）。\n\n• SurfaceFlinger：先安全停止 zygote，再重启 surfaceflinger 并通过 init 级联重启 zygote。若仅重启 zygote 后 Zygisk/LSPosed/Vector 未正常注入或画面异常，可尝试此方式。\n\n• KernelSU 模拟软重启：调用 ksud soft-reboot（适用于 KernelSU-Next 及兼容分支），经由 stop/start 重新执行模块生命周期阶段；不支持或执行失败时自动回退至分阶段 Zygote。注意：部分折叠屏在 stop/start 后可能无法唤醒副屏，需完整重启恢复。"</string>
 </resources>
