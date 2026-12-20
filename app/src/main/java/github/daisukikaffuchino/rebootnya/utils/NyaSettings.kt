@@ -80,6 +80,20 @@ object NyaSettings {
         }
     }
 
+    @IntDef(
+        SOFT_REBOOT_METHOD.ZYGOTE,
+        SOFT_REBOOT_METHOD.SURFACEFLINGER,
+        SOFT_REBOOT_METHOD.KERNELSU_EMULATED
+    )
+    @Retention(AnnotationRetention.SOURCE)
+    annotation class SOFT_REBOOT_METHOD {
+        companion object {
+            const val ZYGOTE = 1
+            const val SURFACEFLINGER = 2
+            const val KERNELSU_EMULATED = 3
+        }
+    }
+
     @JvmStatic
     @MODE
     fun getWorkMode(): Int {
@@ -96,6 +110,12 @@ object NyaSettings {
     @MODE
     fun getShizukuShellMode(): Int {
         return preferences.getInt("shizuku_shell_mode", MODE.PROCESS)
+    }
+
+    @JvmStatic
+    @SOFT_REBOOT_METHOD
+    fun getSoftRebootMethod(): Int {
+        return preferences.getInt("soft_reboot_method", SOFT_REBOOT_METHOD.ZYGOTE)
     }
 
     @JvmStatic

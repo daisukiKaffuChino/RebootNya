@@ -10,6 +10,10 @@ import github.daisukikaffuchino.rebootnya.data.ListItemEnum
 
 class ShortcutHelper(private val context: Context) {
 
+    companion object {
+        const val SHORTCUT_SCHEMA_VERSION = 2
+    }
+
     data class ShortcutItem(
         val item: ListItemEnum,
         val shortLabel: String,
@@ -32,6 +36,11 @@ class ShortcutHelper(private val context: Context) {
                 ShortcutItem(
                     ListItemEnum.REBOOT,
                     context.getString(R.string.reboot),
+                    R.mipmap.ic_reboot,
+                ),
+                ShortcutItem(
+                    ListItemEnum.SOFT_REBOOT,
+                    context.getString(R.string.soft_reboot),
                     R.mipmap.ic_reboot,
                 )
             )
