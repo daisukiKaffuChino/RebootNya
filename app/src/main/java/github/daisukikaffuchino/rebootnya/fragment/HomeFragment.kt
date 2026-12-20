@@ -330,6 +330,7 @@ class HomeFragment : DialogFragment() {
             ListItemEnum.SOFT_REBOOT -> {
                 val method = NyaSettings.getSoftRebootMethod()
                 val cmd = SoftRebootHelper.buildCommand(
+                    mContext,
                     method,
                     NyaSettings.isSoftRebootRelaunchDaemonsEnabled()
                 )
@@ -375,6 +376,7 @@ class HomeFragment : DialogFragment() {
                 val method = NyaSettings.getSoftRebootMethod()
                 val exitCode = shizukuUtil.runShizukuShellCommand(
                     SoftRebootHelper.buildCommand(
+                        mContext,
                         method,
                         NyaSettings.isSoftRebootRelaunchDaemonsEnabled()
                     ),

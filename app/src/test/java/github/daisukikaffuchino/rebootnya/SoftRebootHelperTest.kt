@@ -28,7 +28,7 @@ class SoftRebootHelperTest {
 
     @Test
     fun loadScriptSource_loadsLfNormalizedResource() {
-        val script = SoftRebootHelper.loadScriptSource()
+        val script = loadRawScriptSource()
         assertTrue("Script resource must not be empty", script.isNotBlank())
         assertFalse("Script resource must use LF line endings", script.contains("\r"))
         assertTrue("Script must escape cgroups first", script.contains("escape_cgroups"))
@@ -37,7 +37,7 @@ class SoftRebootHelperTest {
     @Test
     fun allMethods_passPosixShellSyntaxCheck_outerAndInner() {
         val sh = resolvePosixShellOrSkip()
-        val rawScript = SoftRebootHelper.loadScriptSource()
+        val rawScript = loadRawScriptSource()
         assertSyntaxValid(sh, "raw soft_reboot.sh", rawScript)
 
         val mksh = findExecutableOnPath("mksh")
@@ -46,7 +46,7 @@ class SoftRebootHelperTest {
         }
 
         for (method in allMethods) {
-            val cmd = SoftRebootHelper.buildCommand(method, relaunchDaemons = true)
+            val cmd = SoftRebootHelper.buildCommandFromScript(rawScript, method, relaunchDaemons = true)
             assertSyntaxValid(sh, "outer(method=$method)", cmd)
             assertTrue("Expected post-setsid handoff sleep for method=$method", cmd.endsWith("fi; sleep 0.1"))
             assertFalse("Must not override persist.sys.rescue_level", cmd.contains("persist.sys.rescue_level"))
@@ -55,8 +55,9 @@ class SoftRebootHelperTest {
 
     @Test
     fun unknownMethod_fallsBackToZygoteCommand() {
-        val defaultCmd = SoftRebootHelper.buildCommand(NyaSettings.SOFT_REBOOT_METHOD.ZYGOTE)
-        val fallbackCmd = SoftRebootHelper.buildCommand(99)
+        val rawScript = loadRawScriptSource()
+        val defaultCmd = SoftRebootHelper.buildCommandFromScript(rawScript, NyaSettings.SOFT_REBOOT_METHOD.ZYGOTE)
+        val fallbackCmd = SoftRebootHelper.buildCommandFromScript(rawScript, 99)
         assertEquals(defaultCmd, fallbackCmd)
     }
 
@@ -659,7 +660,7 @@ class SoftRebootHelperTest {
             $extraPreamble
         """.trimIndent()
 
-        val cmd = SoftRebootHelper.buildCommand(method, relaunchDaemons)
+        val cmd = SoftRebootHelper.buildCommandFromScript(loadRawScriptSource(), method, relaunchDaemons)
         val syncCmd = cmd
             .replace(" </dev/null >/dev/null 2>&1 &", ";")
             .replace("kill -9 ", "mock_kill -9 ")
@@ -708,6 +709,18 @@ class SoftRebootHelperTest {
     }
 
     companion object {
+        private fun loadRawScriptFile(): File {
+            val candidates = listOf(
+                File("src/main/res/raw/soft_reboot.sh"),
+                File("app/src/main/res/raw/soft_reboot.sh")
+            )
+            return candidates.firstOrNull { it.isFile }
+                ?: throw AssertionError("Missing raw script file: ${candidates.joinToString { it.path }}")
+        }
+
+        private fun loadRawScriptSource(): String =
+            loadRawScriptFile().readText(Charsets.UTF_8)
+
         fun resolvePosixShellOrSkip(): String {
             val found = findExecutableOnPath("sh") ?: findWindowsGitSh()
             if (found != null) {
