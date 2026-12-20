@@ -69,4 +69,27 @@
     <string name="open_source_license">Açık Kaynak Lisansı</string>
     <string name="enter_content">İçerik girin…</string>
     <string name="tile_power_menu">Güç Menüsü</string>
+    <string name="device_policy">Cihaz yöneticisi</string>
+    <string name="device_policy_authorization_category">Cihaz yöneticisi erişimi</string>
+    <string name="device_policy_authorize">Cihaz yöneticisi erişimi ver</string>
+    <string name="device_policy_authorized">Cihaz yöneticisi erişimi verildi</string>
+    <string name="device_policy_not_authorized">Verilmedi. Sistem yetkilendirme ekranını açmak için dokunun</string>
+    <string name="device_policy_enabled">Kilitlemek için her zaman cihaz yöneticisini kullan</string>
+    <string name="device_policy_enabled_summary">Geçerli çalışma modu Root veya Shizuku olsa da kilitleme için DevicePolicyManager kullanır</string>
+    <string name="device_policy_about_category">Bu özellik hakkında</string>
+    <string name="device_policy_about_title">Nasıl çalışır</string>
+    <string name="device_policy_about">"Bu seçenek etkinleştirildiğinde RebootNya, geçerli çalışma modu Root veya Shizuku fark etmeksizin her ekran kilitleme işleminde DevicePolicyManager kullanır.\n\nCihaz bu şekilde kilitlendikten sonra bir sonraki kilit açmada cihaz kimlik bilgileri gerekir. Parmak izi ve yüz tanıma gibi biyometrik yöntemler geçici olarak kullanılamaz. Bu, cihazın biyometrik yöntemlerle açılamamasını sağlamak istediğinizde yararlıdır."</string>
+    <string name="device_policy_reference">Referans proje</string>
+    <string name="device_policy_revoke">Cihaz yöneticisi erişimini iptal et</string>
+    <string name="device_policy_revoke_summary">Cihaz yöneticisiyle kilitlemeyi devre dışı bırakır ve yetkilendirmeyi kaldırır</string>
+    <string name="device_policy_support_message">RebootNya, ekranı güvenli bir şekilde kilitlemek için cihaz yöneticisi erişimini kullanır.</string>
+    <string name="soft_reboot_method">Hızlı yeniden başlatma yöntemi</string>
+    <string name="soft_reboot_method_zygote">Zygote (Varsayılan)</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU öykünmeli</string>
+    <string name="soft_reboot_method_zygote_staged">Aşamalı Zygote (Modül uyumluluğu)</string>
+    <string name="soft_reboot_relaunch_daemons">Durdurulmuş Zygisk/LSPosed servislerini yeniden başlat</string>
+    <string name="soft_reboot_relaunch_daemons_summary">Durmuş lspd veya Zygisk Next servislerini genel bağlama ad alanında zaman aşımıyla yeniden başlatmayı dener (gelişmiş, varsayılan olarak kapalı)</string>
+    <string name="about_soft_reboot_method">Hızlı yeniden başlatma yöntemleri hakkında</string>
+    <string name="about_soft_reboot_method_content">"Tüm yöntemler, yeniden başlatmadan önce Android RescueParty önyükleme hatası sayaçlarını sıfırlar (persist.sys.rescue_level değerini ezmeden sys.rescue_boot_count / crashrecovery.rescue_boot_count) ve etkin bağımsız Zygisk izleyicilerine (Zygisk Next, NeoZygisk, ReZygisk) hafif yeniden etkinleştirme komutları gönderir.\n\n• Zygote (Varsayılan): zygote hizmetini doğrudan yeniden başlatır (ctl.restart zygote), Android init onrestart eylemlerini (FUSE temizliği, ses/kamera/medya/ağ hizmetleri) korur ve ekran birleştiricisini çalışır halde tutar (hızlı ve katlanabilir cihazlarda daha güvenli).\n\n• SurfaceFlinger: surfaceflinger hizmetini doğrudan yeniden başlatır; böylece init, zygote onrestart zincirini koruyarak zygote hizmetini de kademeli olarak yeniden başlatır. Yalnızca zygote yeniden başlatıldığında ekran yüzeyleri veya framework kancaları düzelmediğinde yararlıdır.\n\n• KernelSU öykünmeli: stop/start üzerinden genel bağlama ad alanında modül yaşam döngüsü aşamalarını yeniden çalıştırmak için ksud soft-reboot (KernelSU, KernelSU-Next ve uyumlu çatallarda bulunur) çağırır. Kullanılamıyorsa veya etkin değilse otomatik olarak Zygote yöntemine döner. Not: stop/start, zygote onrestart kancalarını atlar ve bazı katlanabilir cihazlarda tam yeniden başlatmaya kadar dış ekranı devre dışı bırakabilir.\n\n• Aşamalı Zygote (Modül uyumluluğu): zygote hizmetini durdurur ve system_server kapanana kadar bekler; zygote onrestart eylemlerini yeniden oynatır, isteğe bağlı olarak durdurulmuş lspd veya Zygisk Next servislerini genel bağlama ad alanında zaman aşımıyla yeniden başlatır ve ardından zygote hizmetini tekrar başlatır."</string>
 </resources>

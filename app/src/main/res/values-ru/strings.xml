@@ -68,4 +68,27 @@
     <string name="tile_already_added">Плитка уже добавлена</string>
     <string name="tile_add_cancelled">Плитка не добавлена</string>
     <string name="tile_add_failed">Не удалось добавить плитку</string>
+    <string name="device_policy">Администратор устройства</string>
+    <string name="device_policy_authorization_category">Доступ администратора устройства</string>
+    <string name="device_policy_authorize">Предоставить доступ администратора устройства</string>
+    <string name="device_policy_authorized">Доступ администратора устройства предоставлен</string>
+    <string name="device_policy_not_authorized">Не предоставлен. Нажмите, чтобы открыть системный экран авторизации</string>
+    <string name="device_policy_enabled">Всегда использовать администратора устройства для блокировки</string>
+    <string name="device_policy_enabled_summary">Использует DevicePolicyManager для блокировки как в режиме Root, так и в Shizuku</string>
+    <string name="device_policy_about_category">Об этой функции</string>
+    <string name="device_policy_about_title">Как это работает</string>
+    <string name="device_policy_about">"Когда этот параметр включён, RebootNya использует DevicePolicyManager для каждой блокировки экрана независимо от текущего режима работы (Root или Shizuku).\n\nПосле такой блокировки для следующей разблокировки потребуются учётные данные устройства. Биометрические методы, такие как отпечаток пальца и распознавание лица, будут временно недоступны. Это полезно, когда нужно исключить разблокировку с помощью биометрии."</string>
+    <string name="device_policy_reference">Справочный проект</string>
+    <string name="device_policy_revoke">Отозвать доступ администратора устройства</string>
+    <string name="device_policy_revoke_summary">Отключает блокировку через администратора устройства и удаляет разрешение</string>
+    <string name="device_policy_support_message">RebootNya использует доступ администратора устройства для безопасной блокировки экрана.</string>
+    <string name="soft_reboot_method">Метод мягкой перезагрузки</string>
+    <string name="soft_reboot_method_zygote">Zygote (по умолчанию)</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">Эмуляция KernelSU</string>
+    <string name="soft_reboot_method_zygote_staged">Поэтапный Zygote (совместимость модулей)</string>
+    <string name="soft_reboot_relaunch_daemons">Перезапускать остановленные демоны Zygisk/LSPosed</string>
+    <string name="soft_reboot_relaunch_daemons_summary">Пытаться перезапустить завершённые демоны lspd или Zygisk Next в глобальном пространстве имён монтирования с таймаутом (расширенный параметр, выключен по умолчанию)</string>
+    <string name="about_soft_reboot_method">О методах мягкой перезагрузки</string>
+    <string name="about_soft_reboot_method_content">"Все методы сбрасывают счётчики сбоев загрузки Android RescueParty (sys.rescue_boot_count / crashrecovery.rescue_boot_count, не перезаписывая persist.sys.rescue_level) и отправляют лёгкие команды повторной активации включённым независимым мониторам Zygisk (Zygisk Next, NeoZygisk, ReZygisk).\n\n• Zygote (по умолчанию): напрямую перезапускает zygote (ctl.restart zygote), сохраняя действия onrestart в Android init (очистка FUSE, службы аудио/камеры/медиа/сети) и не останавливая композитор экрана (быстро и безопаснее на складных устройствах).\n\n• SurfaceFlinger: напрямую перезапускает surfaceflinger, чтобы init каскадно перезапустил zygote с сохранением цепочки onrestart у zygote. Полезно, если графические поверхности или хуки фреймворка не восстанавливаются при перезапуске только zygote.\n\n• Эмуляция KernelSU: вызывает ksud soft-reboot (доступно в KernelSU, KernelSU-Next и совместимых форках) для повторного выполнения этапов жизненного цикла модулей в глобальном пространстве имён монтирования через stop/start. Автоматически переключается на Zygote, если недоступно или не сработало. Примечание: stop/start пропускает хуки onrestart у zygote и на некоторых складных устройствах может отключить внешний экран до полной перезагрузки.\n\n• Поэтапный Zygote (совместимость модулей): останавливает zygote и ожидает завершения system_server, воспроизводит действия onrestart для zygote, при необходимости перезапускает остановленные демоны lspd или Zygisk Next в глобальном пространстве имён с таймаутом, а затем запускает zygote."</string>
 </resources>

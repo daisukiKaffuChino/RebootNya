@@ -67,4 +67,27 @@
     <string name="tile_already_added">タイルはすでに追加されています</string>
     <string name="tile_add_cancelled">タイルは追加されませんでした</string>
     <string name="tile_add_failed">タイルの追加に失敗しました</string>
+    <string name="device_policy">デバイス管理者</string>
+    <string name="device_policy_authorization_category">デバイス管理者権限</string>
+    <string name="device_policy_authorize">デバイス管理者権限を付与</string>
+    <string name="device_policy_authorized">デバイス管理者権限は付与されています</string>
+    <string name="device_policy_not_authorized">未付与です。タップしてシステムの承認画面を開きます</string>
+    <string name="device_policy_enabled">常にデバイス管理者でロックする</string>
+    <string name="device_policy_enabled_summary">現在の動作モードが Root でも Shizuku でも DevicePolicyManager を使用してロックします</string>
+    <string name="device_policy_about_category">この機能について</string>
+    <string name="device_policy_about_title">動作の仕組み</string>
+    <string name="device_policy_about">"このオプションを有効にすると、現在の動作モード（Root / Shizuku）にかかわらず、すべての画面ロック操作で DevicePolicyManager が使用されます。\n\nこの方法でロックした後、次回のロック解除には端末の認証情報（PIN・パターン・パスワードなど）が必要です。指紋や顔認証などの生体認証は一時的に利用できなくなります。生体認証でロック解除されないようにしたい場合に便利です。"</string>
+    <string name="device_policy_reference">参考プロジェクト</string>
+    <string name="device_policy_revoke">デバイス管理者権限を取り消す</string>
+    <string name="device_policy_revoke_summary">デバイス管理者によるロックを無効にし、権限を削除します</string>
+    <string name="device_policy_support_message">RebootNya は画面を安全にロックするためにデバイス管理者権限を使用します。</string>
+    <string name="soft_reboot_method">ソフトリブート方式</string>
+    <string name="soft_reboot_method_zygote">Zygote（デフォルト）</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU エミュレーション</string>
+    <string name="soft_reboot_method_zygote_staged">段階的 Zygote（モジュール互換）</string>
+    <string name="soft_reboot_relaunch_daemons">停止した Zygisk/LSPosed デーモンを再起動</string>
+    <string name="soft_reboot_relaunch_daemons_summary">グローバルマウント名前空間で停止中の lspd または Zygisk Next デーモンをタイムアウト付きで再起動します（上級者向け、デフォルトオフ）</string>
+    <string name="about_soft_reboot_method">ソフトリブート方式について</string>
+    <string name="about_soft_reboot_method_content">"すべての方式で Android RescueParty の起動失敗カウント（sys.rescue_boot_count / crashrecovery.rescue_boot_count。persist.sys.rescue_level は上書きしません）をリセットし、有効な独立系 Zygisk モニター（Zygisk Next、NeoZygisk、ReZygisk）へ軽量な再有効化コマンドを送信します。\n\n• Zygote（デフォルト）: ctl.restart zygote を直接実行し、Android init の onrestart アクション（FUSE クリーンアップ、音声・カメラ・メディア・ネットワークサービス）を保持したまま、画面コンポジタを動かした状態で再起動します（高速で折りたたみ端末でも比較的安全）。\n\n• SurfaceFlinger: surfaceflinger を直接再起動し、zygote の onrestart チェーンを保ったまま init から zygote へカスケード再起動します。zygote のみの再起動で画面表示やフレームワークフックが復旧しない場合に有効です。\n\n• KernelSU エミュレーション: ksud soft-reboot（KernelSU、KernelSU-Next および互換フォークで利用可能）を呼び出し、グローバルマウント名前空間で stop/start を通じてモジュールのライフサイクルを再実行します。利用できない場合や動作しない場合は自動的に Zygote にフォールバックします。注意: stop/start は zygote の onrestart フックをスキップするため、一部の折りたたみ端末ではフルリブートまでサブディスプレイが無効になることがあります。\n\n• 段階的 Zygote（モジュール互換）: zygote を停止して system_server の終了を待ってから onrestart アクションを再生し、必要に応じてグローバルマウント名前空間で停止中の lspd / Zygisk Next デーモンをタイムアウト付きで再起動した後に zygote を再起動します。"</string>
 </resources>

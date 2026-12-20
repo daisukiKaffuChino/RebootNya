@@ -68,4 +68,27 @@
     <string name="open_source_license">Open Source Lizenz</string>
     <string name="enter_content">Kommentar eingeben…</string>
     <string name="tile_power_menu">Startmenü</string>
+    <string name="device_policy">Geräteadministrator</string>
+    <string name="device_policy_authorization_category">Geräteadministrator-Zugriff</string>
+    <string name="device_policy_authorize">Geräteadministrator-Zugriff gewähren</string>
+    <string name="device_policy_authorized">Geräteadministrator-Zugriff wurde gewährt</string>
+    <string name="device_policy_not_authorized">Nicht gewährt. Tippen, um die Systemautorisierung zu öffnen</string>
+    <string name="device_policy_enabled">Immer Geräteadministrator zum Sperren verwenden</string>
+    <string name="device_policy_enabled_summary">Verwendet DevicePolicyManager zum Sperren unabhängig vom aktuellen Modus (Root oder Shizuku)</string>
+    <string name="device_policy_about_category">Über diese Funktion</string>
+    <string name="device_policy_about_title">Funktionsweise</string>
+    <string name="device_policy_about">"Wenn diese Option aktiviert ist, verwendet RebootNya für jede Bildschirmsperre DevicePolicyManager – unabhängig davon, ob der aktuelle Arbeitsmodus Root oder Shizuku ist.\n\nNach einer solchen Sperre ist beim nächsten Entsperren die Geräte-Anmeldeinformation erforderlich. Biometrische Methoden wie Fingerabdruck und Gesichtserkennung sind vorübergehend nicht verfügbar. Das ist nützlich, wenn sichergestellt werden soll, dass das Gerät nicht biometrisch entsperrt werden kann."</string>
+    <string name="device_policy_reference">Referenzprojekt</string>
+    <string name="device_policy_revoke">Geräteadministrator-Zugriff widerrufen</string>
+    <string name="device_policy_revoke_summary">Deaktiviert das Sperren per Geräteadministrator und entfernt die Berechtigung</string>
+    <string name="device_policy_support_message">RebootNya verwendet den Geräteadministrator-Zugriff, um den Bildschirm sicher zu sperren.</string>
+    <string name="soft_reboot_method">Soft-Reboot-Methode</string>
+    <string name="soft_reboot_method_zygote">Zygote (Standard)</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU emuliert</string>
+    <string name="soft_reboot_method_zygote_staged">Abgestuftes Zygote (Modulkompatibilität)</string>
+    <string name="soft_reboot_relaunch_daemons">Gestoppte Zygisk-/LSPosed-Daemons neu starten</string>
+    <string name="soft_reboot_relaunch_daemons_summary">Versucht, beendete lspd- oder Zygisk-Next-Daemons im globalen Mount-Namespace mit Zeitlimit neu zu starten (erweitert, standardmäßig aus)</string>
+    <string name="about_soft_reboot_method">Über Soft-Reboot-Methoden</string>
+    <string name="about_soft_reboot_method_content">"Alle Methoden setzen die Android-RescueParty-Fehlerzähler zurück (sys.rescue_boot_count / crashrecovery.rescue_boot_count, ohne persist.sys.rescue_level zu überschreiben) und senden leichte Re-Arm-Steuerbefehle an aktivierte eigenständige Zygisk-Monitore (Zygisk Next, NeoZygisk, ReZygisk).\n\n• Zygote (Standard): Startet zygote direkt neu (ctl.restart zygote), behält die onrestart-Aktionen von Android init bei (FUSE-Bereinigung, Audio/Kamera/Medien/Netzwerk) und lässt den Display-Compositor laufen (schnell und sicherer bei Foldables).\n\n• SurfaceFlinger: Startet surfaceflinger direkt neu, sodass init zu zygote kaskadiert und die onrestart-Kette von zygote erhalten bleibt. Nützlich, wenn Display-Oberflächen oder Framework-Hooks nach einem reinen Zygote-Neustart nicht wiederhergestellt werden.\n\n• KernelSU emuliert: Führt ksud soft-reboot aus (verfügbar unter KernelSU, KernelSU-Next und kompatiblen Forks), um Modullebenszyklus-Phasen im globalen Mount-Namespace über stop/start erneut auszuführen. Fällt automatisch auf Zygote zurück, wenn nicht verfügbar oder inaktiv. Hinweis: stop/start überspringt die onrestart-Hooks von zygote und kann bei manchen Foldables das Zweitdisplay bis zum vollständigen Neustart deaktivieren.\n\n• Abgestuftes Zygote (Modulkompatibilität): Stoppt zygote und wartet auf das Beenden von system_server, spielt dann die onrestart-Aktionen von zygote nach, startet optional gestoppte lspd- oder Zygisk-Next-Daemons im globalen Mount-Namespace mit Zeitlimit neu und startet anschließend zygote."</string>
 </resources>

@@ -68,4 +68,27 @@
     <string name="open_source_license">Licença de código aberto</string>
     <string name="enter_content">Insira o conteúdo…</string>
     <string name="tile_power_menu">Menu de energia</string>
+    <string name="device_policy">Administrador do dispositivo</string>
+    <string name="device_policy_authorization_category">Acesso de administrador do dispositivo</string>
+    <string name="device_policy_authorize">Conceder acesso de administrador do dispositivo</string>
+    <string name="device_policy_authorized">O acesso de administrador do dispositivo foi concedido</string>
+    <string name="device_policy_not_authorized">Não concedido. Toque para abrir a tela de autorização do sistema</string>
+    <string name="device_policy_enabled">Sempre usar administrador do dispositivo para bloquear</string>
+    <string name="device_policy_enabled_summary">Usa DevicePolicyManager para bloquear tanto no modo Root quanto no Shizuku</string>
+    <string name="device_policy_about_category">Sobre este recurso</string>
+    <string name="device_policy_about_title">Como funciona</string>
+    <string name="device_policy_about">"Quando esta opção está ativada, o RebootNya usa o DevicePolicyManager em todas as ações de bloqueio de tela, independentemente de o modo de trabalho atual ser Root ou Shizuku.\n\nDepois que o dispositivo é bloqueado dessa forma, o próximo desbloqueio exige a credencial do dispositivo. Métodos biométricos como impressão digital e reconhecimento facial ficam temporariamente indisponíveis. Isso é útil quando você precisa garantir que o dispositivo não possa ser desbloqueado por biometria."</string>
+    <string name="device_policy_reference">Projeto de referência</string>
+    <string name="device_policy_revoke">Revogar acesso de administrador do dispositivo</string>
+    <string name="device_policy_revoke_summary">Desativa o bloqueio por administrador do dispositivo e remove a autorização</string>
+    <string name="device_policy_support_message">O RebootNya usa o acesso de administrador do dispositivo para bloquear a tela com segurança.</string>
+    <string name="soft_reboot_method">Método de reinício leve</string>
+    <string name="soft_reboot_method_zygote">Zygote (Padrão)</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU emulado</string>
+    <string name="soft_reboot_method_zygote_staged">Zygote em etapas (compatibilidade de módulos)</string>
+    <string name="soft_reboot_relaunch_daemons">Reiniciar daemons Zygisk/LSPosed parados</string>
+    <string name="soft_reboot_relaunch_daemons_summary">Tenta reiniciar daemons lspd ou Zygisk Next encerrados no namespace de montagem global com tempo limite (avançado, desativado por padrão)</string>
+    <string name="about_soft_reboot_method">Sobre os métodos de reinício leve</string>
+    <string name="about_soft_reboot_method_content">"Todos os métodos redefinem os contadores de falha de inicialização do Android RescueParty (sys.rescue_boot_count / crashrecovery.rescue_boot_count, sem substituir persist.sys.rescue_level) e enviam comandos leves de reativação aos monitores Zygisk independentes ativados (Zygisk Next, NeoZygisk, ReZygisk).\n\n• Zygote (Padrão): Reinicia o zygote diretamente (ctl.restart zygote), preservando as ações onrestart do init do Android (limpeza FUSE e serviços de áudio/câmera/mídia/rede) enquanto mantém o compositor de tela ativo (rápido e mais seguro em dobráveis).\n\n• SurfaceFlinger: Reinicia o surfaceflinger diretamente para que o init reinicie o zygote em cascata preservando a cadeia onrestart do zygote. Útil quando superfícies gráficas ou hooks do framework não se recuperam apenas reiniciando o zygote.\n\n• KernelSU emulado: Executa ksud soft-reboot (disponível no KernelSU, KernelSU-Next e forks compatíveis) para reproduzir as etapas do ciclo de vida dos módulos no namespace de montagem global via stop/start. Volta automaticamente para Zygote se indisponível ou inativo. Observação: stop/start ignora os hooks onrestart do zygote e pode desativar a tela externa em alguns dobráveis até uma reinicialização completa.\n\n• Zygote em etapas (compatibilidade de módulos): Para o zygote e aguarda o encerramento do system_server antes de reproduzir as ações onrestart do zygote; opcionalmente reinicia daemons lspd ou Zygisk Next parados no namespace global com tempo limite e depois reinicia o zygote."</string>
 </resources>

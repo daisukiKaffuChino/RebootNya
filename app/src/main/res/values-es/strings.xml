@@ -67,4 +67,27 @@
     <string name="tile_already_added">El mosaico ya se ha añadido</string>
     <string name="tile_add_cancelled">No se añadió el mosaico</string>
     <string name="tile_add_failed">No se pudo añadir el mosaico</string>
+    <string name="device_policy">Administrador de dispositivo</string>
+    <string name="device_policy_authorization_category">Acceso de administrador de dispositivo</string>
+    <string name="device_policy_authorize">Conceder acceso de administrador de dispositivo</string>
+    <string name="device_policy_authorized">Se ha concedido el acceso de administrador de dispositivo</string>
+    <string name="device_policy_not_authorized">No concedido. Toca para abrir la pantalla de autorización del sistema</string>
+    <string name="device_policy_enabled">Usar siempre administrador de dispositivo para bloquear</string>
+    <string name="device_policy_enabled_summary">Usa DevicePolicyManager para bloquear tanto en modo Root como en Shizuku</string>
+    <string name="device_policy_about_category">Acerca de esta función</string>
+    <string name="device_policy_about_title">Cómo funciona</string>
+    <string name="device_policy_about">"Cuando esta opción está activada, RebootNya usa DevicePolicyManager para cada acción de bloqueo de pantalla, independientemente de si el modo de trabajo actual es Root o Shizuku.\n\nDespués de bloquear el dispositivo de esta forma, el siguiente desbloqueo requerirá las credenciales del dispositivo. Los métodos biométricos como huella y desbloqueo facial no estarán disponibles temporalmente. Esto es útil cuando necesitas asegurarte de que el dispositivo no pueda desbloquearse con biometría."</string>
+    <string name="device_policy_reference">Proyecto de referencia</string>
+    <string name="device_policy_revoke">Revocar acceso de administrador de dispositivo</string>
+    <string name="device_policy_revoke_summary">Desactiva el bloqueo mediante administrador de dispositivo y elimina la autorización</string>
+    <string name="device_policy_support_message">RebootNya utiliza el acceso de administrador de dispositivo para bloquear la pantalla de forma segura.</string>
+    <string name="soft_reboot_method">Método de reinicio suave</string>
+    <string name="soft_reboot_method_zygote">Zygote (Predeterminado)</string>
+    <string name="soft_reboot_method_surfaceflinger">SurfaceFlinger</string>
+    <string name="soft_reboot_method_ksu_emulated">KernelSU emulado</string>
+    <string name="soft_reboot_method_zygote_staged">Zygote por etapas (compatibilidad de módulos)</string>
+    <string name="soft_reboot_relaunch_daemons">Relanzar demonios Zygisk/LSPosed detenidos</string>
+    <string name="soft_reboot_relaunch_daemons_summary">Intenta reiniciar demonios lspd o Zygisk Next detenidos en el espacio de nombres de montaje global con límite de tiempo (avanzado, desactivado por defecto)</string>
+    <string name="about_soft_reboot_method">Acerca de los métodos de reinicio suave</string>
+    <string name="about_soft_reboot_method_content">"Todos los métodos restablecen los contadores de fallos de arranque de Android RescueParty (sys.rescue_boot_count / crashrecovery.rescue_boot_count, sin sobrescribir persist.sys.rescue_level) y envían comandos ligeros de reactivación a los monitores Zygisk independientes habilitados (Zygisk Next, NeoZygisk, ReZygisk).\n\n• Zygote (Predeterminado): Reinicia zygote directamente (ctl.restart zygote), conservando las acciones onrestart de Android init (limpieza de FUSE y servicios de audio/cámara/multimedia/red) mientras mantiene activo el compositor de pantalla (rápido y más seguro en plegables).\n\n• SurfaceFlinger: Reinicia surfaceflinger directamente para que init reinicie zygote en cascada conservando la cadena onrestart de zygote. Útil cuando las superficies gráficas o los hooks del framework no se recuperan reiniciando solo zygote.\n\n• KernelSU emulado: Ejecuta ksud soft-reboot (disponible en KernelSU, KernelSU-Next y forks compatibles) para volver a ejecutar las fases del ciclo de vida de los módulos en el espacio de nombres de montaje global mediante stop/start. Vuelve automáticamente a Zygote si no está disponible o no surte efecto. Nota: stop/start omite los hooks onrestart de zygote y en algunos plegables puede desactivar la pantalla externa hasta un reinicio completo.\n\n• Zygote por etapas (compatibilidad de módulos): Detiene zygote y espera a que system_server termine antes de reproducir las acciones onrestart de zygote; opcionalmente relanza demonios lspd o Zygisk Next detenidos en el espacio de nombres global con límite de tiempo y después reinicia zygote."</string>
 </resources>
