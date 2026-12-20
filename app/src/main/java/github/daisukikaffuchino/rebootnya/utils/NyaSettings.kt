@@ -83,7 +83,8 @@ object NyaSettings {
     @IntDef(
         SOFT_REBOOT_METHOD.ZYGOTE,
         SOFT_REBOOT_METHOD.SURFACEFLINGER,
-        SOFT_REBOOT_METHOD.KERNELSU_EMULATED
+        SOFT_REBOOT_METHOD.KERNELSU_EMULATED,
+        SOFT_REBOOT_METHOD.ZYGOTE_STAGED
     )
     @Retention(AnnotationRetention.SOURCE)
     annotation class SOFT_REBOOT_METHOD {
@@ -91,6 +92,7 @@ object NyaSettings {
             const val ZYGOTE = 1
             const val SURFACEFLINGER = 2
             const val KERNELSU_EMULATED = 3
+            const val ZYGOTE_STAGED = 4
         }
     }
 
@@ -116,6 +118,11 @@ object NyaSettings {
     @SOFT_REBOOT_METHOD
     fun getSoftRebootMethod(): Int {
         return preferences.getInt("soft_reboot_method", SOFT_REBOOT_METHOD.ZYGOTE)
+    }
+
+    @JvmStatic
+    fun isSoftRebootRelaunchDaemonsEnabled(): Boolean {
+        return preferences.getBoolean("soft_reboot_relaunch_daemons", false)
     }
 
     @JvmStatic

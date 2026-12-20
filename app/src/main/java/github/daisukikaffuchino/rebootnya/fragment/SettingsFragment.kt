@@ -49,6 +49,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private lateinit var workModePreference: IntegerSimpleMenuPreference
     private lateinit var shellModePreference: IntegerSimpleMenuPreference
     private lateinit var userServiceInfoPreference: Preference
+    private lateinit var softRebootMethodPreference: IntegerSimpleMenuPreference
+    private lateinit var softRebootRelaunchDaemonsPreference: TwoStatePreference
     private lateinit var softRebootMethodInfoPreference: Preference
     private lateinit var devicePolicyPreference: Preference
     private lateinit var hideUnavailableOptionsPreference: TwoStatePreference
@@ -78,6 +80,8 @@ class SettingsFragment : PreferenceFragmentCompat() {
         workModePreference = findPreference("work_mode")!!
         shellModePreference = findPreference("shizuku_shell_mode")!!
         userServiceInfoPreference = findPreference("user_service_mode_info")!!
+        softRebootMethodPreference = findPreference("soft_reboot_method")!!
+        softRebootRelaunchDaemonsPreference = findPreference("soft_reboot_relaunch_daemons")!!
         softRebootMethodInfoPreference = findPreference("soft_reboot_method_info")!!
         devicePolicyPreference = findPreference("device_policy")!!
         hideUnavailableOptionsPreference = findPreference("hide_unavailable_options")!!
@@ -115,6 +119,17 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 .show()
             true
         }
+
+        softRebootRelaunchDaemonsPreference.isVisible =
+            NyaSettings.getSoftRebootMethod() == NyaSettings.SOFT_REBOOT_METHOD.ZYGOTE_STAGED
+        softRebootMethodPreference.onPreferenceChangeListener =
+            Preference.OnPreferenceChangeListener { _: Preference?, value: Any? ->
+                if (value is Int) {
+                    softRebootRelaunchDaemonsPreference.isVisible =
+                        value == NyaSettings.SOFT_REBOOT_METHOD.ZYGOTE_STAGED
+                }
+                true
+            }
 
         softRebootMethodInfoPreference.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {

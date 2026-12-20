@@ -48,6 +48,10 @@ class HomeFragment : DialogFragment() {
     private var checkedItem = 0
     private lateinit var rootUtil: RootUtil
     private lateinit var shizukuUtil: ShizukuUtil
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var pendingShortcutAction: Runnable? = null
+    private var pendingSoftRebootExit: Runnable? = null
+    private var isPendingSoftRebootExit = false
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val intent = requireActivity().intent
@@ -130,13 +134,17 @@ class HomeFragment : DialogFragment() {
             .setCancelable(false)
 
         intent.getStringExtra(EXTRA_ACTION_ITEM)?.let { displayName ->
-            Handler(Looper.getMainLooper()).postDelayed({
-                if (!isAdded) return@postDelayed
+            pendingShortcutAction?.let { mainHandler.removeCallbacks(it) }
+            val action = Runnable {
+                pendingShortcutAction = null
+                if (!isAdded) return@Runnable
                 doAction(ListItemEnum.fromDisplayName(displayName))
-                if (isAdded) {
-                    dismissAllowingStateLoss()
+                if (!isPendingSoftRebootExit) {
+                    safeDismiss()
                 }
-            }, 1000)
+            }
+            pendingShortcutAction = action
+            mainHandler.postDelayed(action, 1000)
         }
 
         return loadingDialog.create()
@@ -246,16 +254,49 @@ class HomeFragment : DialogFragment() {
 
         try {
             manager.lockNow()
-            dismiss()
+            safeDismiss()
         } catch (_: SecurityException) {
             NyaSettings.preferences.edit().putBoolean("device_policy_enabled", false).apply()
             Toast.makeText(mContext, R.string.exec_fail, Toast.LENGTH_SHORT).show()
         }
     }
 
+    private fun safeDismiss() {
+        if (isAdded) {
+            dismissAllowingStateLoss()
+        }
+    }
+
+    private fun scheduleSoftRebootExit(@NyaSettings.SOFT_REBOOT_METHOD method: Int) {
+        isPendingSoftRebootExit = true
+        isCancelable = false
+        (dialog as? AlertDialog)?.let { alertDialog ->
+            alertDialog.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = false
+            alertDialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.isEnabled = false
+            alertDialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.isEnabled = false
+        }
+        pendingSoftRebootExit?.let { mainHandler.removeCallbacks(it) }
+        val delayMs = if (method == NyaSettings.SOFT_REBOOT_METHOD.KERNELSU_EMULATED) {
+            8000L
+        } else {
+            5000L
+        }
+        val appContext = mContext.applicationContext
+        val exitRunnable = Runnable {
+            pendingSoftRebootExit = null
+            Toast.makeText(appContext, R.string.exec_fail, Toast.LENGTH_SHORT).show()
+            isPendingSoftRebootExit = false
+            NyaShellManager.unbindService()
+            safeDismiss()
+            exitProcess(0)
+        }
+        pendingSoftRebootExit = exitRunnable
+        mainHandler.postDelayed(exitRunnable, delayMs)
+    }
+
     private fun runRootCommand(cmd: String) {
         if (rootUtil.runRootCommandWithResult(cmd)) {
-            dismiss()
+            safeDismiss()
         } else {
             Toast.makeText(mContext, R.string.exec_fail, Toast.LENGTH_SHORT).show()
         }
@@ -265,9 +306,18 @@ class HomeFragment : DialogFragment() {
         when (listItemEnum) {
             ListItemEnum.LOCK_SCREEN -> runRootCommand("input keyevent KEYCODE_POWER")
             ListItemEnum.REBOOT -> runRootCommand("svc power reboot")
-            ListItemEnum.SOFT_REBOOT -> runRootCommand(
-                SoftRebootHelper.buildCommand(NyaSettings.getSoftRebootMethod())
-            )
+            ListItemEnum.SOFT_REBOOT -> {
+                val method = NyaSettings.getSoftRebootMethod()
+                val cmd = SoftRebootHelper.buildCommand(
+                    method,
+                    NyaSettings.isSoftRebootRelaunchDaemonsEnabled()
+                )
+                if (rootUtil.runRootCommandWithResult(cmd)) {
+                    scheduleSoftRebootExit(method)
+                } else {
+                    Toast.makeText(mContext, R.string.exec_fail, Toast.LENGTH_SHORT).show()
+                }
+            }
             ListItemEnum.SYSTEM_UI -> runRootCommand("pkill -f com.android.systemui")
             ListItemEnum.RECOVERY -> runRootCommand("svc power reboot recovery")
             ListItemEnum.BOOTLOADER -> runRootCommand("svc power reboot bootloader")
@@ -295,18 +345,22 @@ class HomeFragment : DialogFragment() {
                     false
                 )
                 if (lockExitCode == 0) {
-                    dismiss()
+                    safeDismiss()
                 }
             }
 
             ListItemEnum.REBOOT -> shizukuUtil.shizukuReboot(null)
             ListItemEnum.SOFT_REBOOT -> {
+                val method = NyaSettings.getSoftRebootMethod()
                 val exitCode = shizukuUtil.runShizukuShellCommand(
-                    SoftRebootHelper.buildCommand(NyaSettings.getSoftRebootMethod()),
+                    SoftRebootHelper.buildCommand(
+                        method,
+                        NyaSettings.isSoftRebootRelaunchDaemonsEnabled()
+                    ),
                     true
                 )
                 if (exitCode == 0) {
-                    dismiss()
+                    scheduleSoftRebootExit(method)
                 }
             }
 
@@ -317,7 +371,7 @@ class HomeFragment : DialogFragment() {
                 )
                 if (stopUiCode == 0) {
                     Toast.makeText(mContext, R.string.stop_system_ui_tip, Toast.LENGTH_LONG).show()
-                    dismiss()
+                    safeDismiss()
                 }
             }
 
@@ -352,10 +406,24 @@ class HomeFragment : DialogFragment() {
     }
 
     override fun onDismiss(dialog: DialogInterface) {
+        pendingShortcutAction?.let { mainHandler.removeCallbacks(it) }
+        pendingShortcutAction = null
         super.onDismiss(dialog)
-        NyaShellManager.unbindService()
-        if (!requireActivity().isChangingConfigurations) {
-            exitProcess(0)
+        if (!isPendingSoftRebootExit) {
+            NyaShellManager.unbindService()
+            if (!requireActivity().isChangingConfigurations) {
+                exitProcess(0)
+            }
         }
+    }
+
+    override fun onDestroy() {
+        pendingShortcutAction?.let { mainHandler.removeCallbacks(it) }
+        pendingShortcutAction = null
+        if (activity?.isChangingConfigurations == true || !isPendingSoftRebootExit) {
+            pendingSoftRebootExit?.let { mainHandler.removeCallbacks(it) }
+            pendingSoftRebootExit = null
+        }
+        super.onDestroy()
     }
 }

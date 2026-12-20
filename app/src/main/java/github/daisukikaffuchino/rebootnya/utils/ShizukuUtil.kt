@@ -17,6 +17,16 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
 
 class ShizukuUtil(private val context: Context) {
+    companion object {
+        fun isShizukuRoot(): Boolean {
+            return try {
+                Shizuku.pingBinder() && Shizuku.getUid() == 0
+            } catch (_: Throwable) {
+                false
+            }
+        }
+    }
+
     fun checkShizukuPermission(): Boolean {
         if (!Shizuku.pingBinder()) return false
 
@@ -84,7 +94,7 @@ class ShizukuUtil(private val context: Context) {
         serviceCmd: String,
         checkUid: Boolean
     ): Int {
-        if (checkUid && Shizuku.getUid() == 2000) {
+        if (checkUid && !isShizukuRoot()) {
             Toast.makeText(
                 context,
                 R.string.shizuku_permission_insufficient,

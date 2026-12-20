@@ -36,6 +36,11 @@
             app:key="soft_reboot_method"
             app:summary="%s"
             app:title="@string/soft_reboot_method" />
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:key="soft_reboot_relaunch_daemons"
+            app:summary="@string/soft_reboot_relaunch_daemons_summary"
+            app:title="@string/soft_reboot_relaunch_daemons" />
         <Preference
             app:key="soft_reboot_method_info"
             app:title="@string/about_soft_reboot_method" />

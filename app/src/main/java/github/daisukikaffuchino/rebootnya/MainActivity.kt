@@ -8,6 +8,7 @@ import androidx.core.graphics.drawable.toDrawable
 import github.daisukikaffuchino.rebootnya.data.ListItemEnum
 import github.daisukikaffuchino.rebootnya.databinding.ActivityMainBinding
 import github.daisukikaffuchino.rebootnya.utils.NyaSettings
+import github.daisukikaffuchino.rebootnya.utils.ShizukuUtil
 import github.daisukikaffuchino.rebootnya.utils.ShortcutHelper
 import rikka.shizuku.Shizuku
 import kotlin.properties.Delegates
@@ -44,7 +45,7 @@ class MainActivity : BaseActivity() {
         var listFilterStatus by Delegates.notNull<Boolean>()
         fun checkListFilterStatus(): Boolean {
             return Shizuku.pingBinder()
-                    && Shizuku.getUid() == 2000
+                    && !ShizukuUtil.isShizukuRoot()
                     && NyaSettings.getWorkMode() == NyaSettings.MODE.SHIZUKU
                     && NyaSettings.getIsHideUnavailableOptions()
         }
@@ -74,10 +75,11 @@ class MainActivity : BaseActivity() {
             shortcutVersion < ShortcutHelper.SHORTCUT_SCHEMA_VERSION
         ) {
             val shortcutHelper = ShortcutHelper(this)
-            shortcutHelper.setDynamicShortcuts(shortcutHelper.items)
-            NyaSettings.preferences.edit {
-                putBoolean("isShortcutCreated", true)
-                putInt("shortcutVersion", ShortcutHelper.SHORTCUT_SCHEMA_VERSION)
+            if (shortcutHelper.setDynamicShortcuts(shortcutHelper.items)) {
+                NyaSettings.preferences.edit {
+                    putBoolean("isShortcutCreated", true)
+                    putInt("shortcutVersion", ShortcutHelper.SHORTCUT_SCHEMA_VERSION)
+                }
             }
         }
 

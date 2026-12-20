@@ -29,16 +29,31 @@ class NyaShellService : IShellService.Stub {
     }
 
     fun executeCommandWithTimeout(cmd: String, timeoutMs: Long): Int {
+        return executeCommandWithTimeout(cmd, timeoutMs, "sh", File("/dev/null"))
+    }
+
+    internal fun executeCommandWithTimeout(
+        cmd: String,
+        timeoutMs: Long,
+        shellExecutable: String,
+        nullDevice: File
+    ): Int {
         val executor = Executors.newSingleThreadExecutor()
         val processRef = AtomicReference<Process?>()
         val future = executor.submit(Callable {
-            val devNull = File("/dev/null")
-            val process = ProcessBuilder("sh", "-c", cmd)
-                .redirectOutput(devNull)
-                .redirectError(devNull)
+            val process = ProcessBuilder(shellExecutable, "-c", cmd)
+                .redirectInput(nullDevice)
+                .redirectOutput(nullDevice)
+                .redirectError(nullDevice)
                 .start()
             processRef.set(process)
-            process.waitFor()
+            try {
+                process.waitFor()
+            } catch (e: InterruptedException) {
+                process.destroyForcibly()
+                Thread.currentThread().interrupt()
+                throw e
+            }
         })
 
         return try {
@@ -51,6 +66,7 @@ class NyaShellService : IShellService.Stub {
         } catch (e: Exception) {
             Log.d("ShellService", "Error", e)
             processRef.get()?.destroyForcibly()
+            future.cancel(true)
             -1
         } finally {
             executor.shutdownNow()

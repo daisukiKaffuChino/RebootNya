@@ -11,7 +11,7 @@ import github.daisukikaffuchino.rebootnya.data.ListItemEnum
 class ShortcutHelper(private val context: Context) {
 
     companion object {
-        const val SHORTCUT_SCHEMA_VERSION = 2
+        const val SHORTCUT_SCHEMA_VERSION = 3
     }
 
     data class ShortcutItem(
@@ -41,7 +41,7 @@ class ShortcutHelper(private val context: Context) {
                 ShortcutItem(
                     ListItemEnum.SOFT_REBOOT,
                     context.getString(R.string.soft_reboot),
-                    R.mipmap.ic_reboot,
+                    R.mipmap.ic_soft_reboot,
                 )
             )
         }
@@ -58,9 +58,13 @@ class ShortcutHelper(private val context: Context) {
     private val ShortcutItem.id: String
         get() = item.displayName
 
-    fun setDynamicShortcuts(items: List<ShortcutItem>) {
+    fun setDynamicShortcuts(items: List<ShortcutItem>): Boolean {
         val shortcuts = items.map { buildShortcutInfo(it) }
-        ShortcutManagerCompat.addDynamicShortcuts(context, shortcuts)
+        return try {
+            ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts)
+        } catch (_: IllegalArgumentException) {
+            false
+        }
     }
 
     fun requestPinShortcut(item: ShortcutItem) {

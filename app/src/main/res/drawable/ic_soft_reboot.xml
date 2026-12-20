@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?attr/colorOnPrimaryContainer"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group
+        android:scaleX="0.464"
+        android:scaleY="0.464"
+        android:translateX="257.28"
+        android:translateY="257.28">
+        <path
+            android:fillColor="@color/md_theme_onPrimaryContainer"
+            android:pathData="M422,840L462,560L280,560L538,120L498,400L680,400L422,840Z" />
+    </group>
+</vector>
