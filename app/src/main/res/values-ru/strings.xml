@@ -55,8 +55,6 @@
     <string name="clear_created_shortcuts">Удалить созданные ярлыки</string>
     <string name="create_next_launch">Будут созданы снова при следующем запуске</string>
     <string name="cleared">Очищено</string>
-    <string name="participate_translation">Участвовать в переводе</string>
-    <string name="translation_summary">Помогите перевести %s на ваш язык</string>
     <string name="executing">Выполнение…</string>
     <string name="download_mode">Режим загрузки</string>
     <string name="open_source_license">Лицензия с открытым исходным кодом</string>

@@ -68,8 +68,6 @@
     <string name="clear_created_shortcuts">清除已建立的捷徑</string>
     <string name="create_next_launch">下次啟動時會重新建立</string>
     <string name="cleared">已清除</string>
-    <string name="participate_translation">參與翻譯</string>
-    <string name="translation_summary">協助我們將 %s 翻譯至您的語言</string>
     <string name="executing">执行中…</string>
     <string name="download_mode">下載模式</string>
     <string name="open_source_license">開放原始碼授權</string>

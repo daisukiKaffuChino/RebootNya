@@ -61,8 +61,6 @@
     <string name="tile_already_added">Kachel wurde bereits hinzugefügt</string>
     <string name="tile_add_cancelled">Kachel wurde nicht hinzugefügt</string>
     <string name="tile_add_failed">Kachel Hinzufügen fehlgeschlagen</string>
-    <string name="participate_translation">Bei der Übersetzung helfen</string>
-    <string name="translation_summary">Hilf uns, %s in deine Sprache zu übersetzen</string>
     <string name="executing">Arbeite…</string>
     <string name="download_mode">Downloadmodus</string>
     <string name="open_source_license">Open Source Lizenz</string>

@@ -65,7 +65,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private lateinit var quickAddTilePreference: Preference
     private lateinit var pinShortcutsPreference: Preference
     private lateinit var clearShortcutsPreference: Preference
-    private lateinit var translationPreference: Preference
     private lateinit var developerPreference: Preference
     private lateinit var projectInfoPreference: Preference
     private lateinit var licensePreference: Preference
@@ -97,7 +96,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         quickAddTilePreference = findPreference("quick_add_tile")!!
         pinShortcutsPreference = findPreference("pin_shortcuts")!!
         clearShortcutsPreference = findPreference("clear_shortcuts")!!
-        translationPreference = findPreference("translation")!!
         developerPreference = findPreference("developer")!!
         projectInfoPreference = findPreference("repo")!!
         licensePreference = findPreference("licenses")!!
@@ -242,15 +240,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 putInt("shortcutVersion", 0)
             }
             Toast.makeText(context, R.string.cleared, Toast.LENGTH_SHORT).show()
-            true
-        }
-
-        translationPreference.summary =
-            context.getString(
-                R.string.translation_summary, context.getString(R.string.app_name)
-            )
-        translationPreference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            openUrlLink(context, "https://crowdin.com/project/rebootnya")
             true
         }
 

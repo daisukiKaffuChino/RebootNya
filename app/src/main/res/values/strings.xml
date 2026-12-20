@@ -76,8 +76,6 @@
     <string name="tile_already_added">Tile has already been added</string>
     <string name="tile_add_cancelled">Tile was not added</string>
     <string name="tile_add_failed">Failed to add tile</string>
-    <string name="participate_translation">Participate in translation</string>
-    <string name="translation_summary">Help us translate %s into your language</string>
     <string name="executing">Executing…</string>
     <string name="download_mode">Download Mode</string>
     <string name="open_source_license">Open Source License</string>

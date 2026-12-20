@@ -54,8 +54,6 @@
     <string name="clear_created_shortcuts">Borrar accesos directos creados</string>
     <string name="create_next_launch">Se volverán a crear en el próximo inicio</string>
     <string name="cleared">Borrado</string>
-    <string name="participate_translation">Participar en la traducción</string>
-    <string name="translation_summary">Ayúdanos a traducir %s a tu idioma</string>
     <string name="executing">Ejecutando…</string>
     <string name="download_mode">Modo de descarga</string>
     <string name="open_source_license">Licencia de código abierto</string>

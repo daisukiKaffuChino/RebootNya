@@ -61,8 +61,6 @@
     <string name="tile_already_added">O bloco já foi adicionado</string>
     <string name="tile_add_cancelled">O bloco não foi adicionado</string>
     <string name="tile_add_failed">Falha ao adicionar bloco</string>
-    <string name="participate_translation">Participar da tradução</string>
-    <string name="translation_summary">Nos ajude a traduzir o %s para o seu idioma</string>
     <string name="executing">Em execução…</string>
     <string name="download_mode">Modo De Download</string>
     <string name="open_source_license">Licença de código aberto</string>

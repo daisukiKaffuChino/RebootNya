@@ -62,8 +62,6 @@
     <string name="tile_already_added">Kutucuk zaten eklendi</string>
     <string name="tile_add_cancelled">Kutucuk eklenmedi</string>
     <string name="tile_add_failed">Kutucuk eklenemedi</string>
-    <string name="participate_translation">Çeviriye katıl</string>
-    <string name="translation_summary">%s uygulamasını kendi dilinize çevirmemize yardımcı olun</string>
     <string name="executing">Yürütülüyor…</string>
     <string name="download_mode">İndirme Modu</string>
     <string name="open_source_license">Açık Kaynak Lisansı</string>

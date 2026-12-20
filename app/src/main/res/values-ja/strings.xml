@@ -54,8 +54,6 @@
     <string name="clear_created_shortcuts">ショートカットを削除する</string>
     <string name="create_next_launch">アプリアイコン長押しで表示されるショートカットを削除する</string>
     <string name="cleared">削除しました</string>
-    <string name="participate_translation">翻訳に参加する</string>
-    <string name="translation_summary">%s をあなたの言語に翻訳する手伝いをしてください</string>
     <string name="executing">実行中…</string>
     <string name="download_mode">ダウンロードモード</string>
     <string name="open_source_license">オープンソースライセンス</string>

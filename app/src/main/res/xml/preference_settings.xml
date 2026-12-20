@@ -94,9 +94,6 @@
             app:key="language"
             app:summary="%s"
             app:title="@string/language" />
-        <Preference
-            app:key="translation"
-            app:title="@string/participate_translation" />
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/about">

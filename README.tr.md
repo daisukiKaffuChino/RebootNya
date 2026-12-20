@@ -13,7 +13,6 @@
 [![GitHub release](https://img.shields.io/github/release/daisukiKaffuChino/RebootNya.svg?logo=github)](https://github.com/daisukiKaffuChino/RebootNya/releases/latest)
 
 [![RB Status](https://shields.rbtlog.dev/simple/github.daisukikaffuchino.rebootnya)](https://shields.rbtlog.dev/github.daisukikaffuchino.rebootnya)
-[![Crowdin](https://badges.crowdin.net/rebootnya/localized.svg)](https://crowdin.com/project/rebootnya)
 [![GitHub license](https://img.shields.io/github/license/daisukiKaffuChino/RebootNya)](https://github.com/daisukiKaffuChino/RebootNya/blob/main/LICENSE)
 
 RebootNya, basit ama gelişmiş bir yeniden başlatma aracıdır ve normalde yükseltilmiş ayrıcalıklar gerektiren çeşitli yeniden başlatma seçeneklerine kolay erişim sağlar. Uygulama hem **Root** hem de **[Shizuku](https://shizuku.rikka.app/)** desteğine sahiptir; bu sayede kullanıcılar yeniden başlatma komutlarını güvenli ve şeffaf bir şekilde yürütebilirler.
