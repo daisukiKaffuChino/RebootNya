@@ -9,8 +9,12 @@
         android:scaleY="0.464"
         android:translateX="257.28"
         android:translateY="257.28">
-        <path
-            android:fillColor="@color/md_theme_onPrimaryContainer"
-            android:pathData="M422,840L462,560L280,560L538,120L498,400L680,400L422,840Z" />
+        <group
+            android:scaleX="40"
+            android:scaleY="40">
+            <path
+                android:fillColor="@color/md_theme_onPrimaryContainer"
+                android:pathData="M10.55,18.2L15.73,12h-4l0.72-5.68L7.83,13H11.3l-0.75,5.2ZM9,15H5.9q-0.6,0-0.89-0.54q-0.29-0.54 0.06-1.04L12.55,2.67Q12.8,2.32 13.2,2.19T14.03,2.2t0.63,0.52t0.15,0.8L14,10h3.88q0.65,0 0.91,0.57t-0.16,1.07L10.4,21.5q-0.28,0.32-0.67,0.43T8.95,21.85T8.36,21.31T8.2,20.53L9,15Zm2.78-2.75Z" />
+        </group>
     </group>
 </vector>

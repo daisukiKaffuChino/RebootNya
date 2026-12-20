@@ -34,6 +34,7 @@ import github.daisukikaffuchino.rebootnya.utils.RootUtil
 import github.daisukikaffuchino.rebootnya.utils.ShizukuUtil
 import github.daisukikaffuchino.rebootnya.utils.SoftRebootHelper
 import github.daisukikaffuchino.rebootnya.utils.isSamsung
+import rikka.shizuku.Shizuku
 import kotlin.system.exitProcess
 
 class HomeFragment : DialogFragment() {
@@ -56,6 +57,11 @@ class HomeFragment : DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val intent = requireActivity().intent
         if (intent != null && Intent.ACTION_RUN == intent.action) {
+            val item = intent.getStringExtra(EXTRA_ACTION_ITEM)
+                ?.let { ListItemEnum.fromDisplayName(it) }
+            if (item != null && isLimitedShizukuAction(item)) {
+                return createInsufficientPermissionDialog(item)
+            }
             return createLoadingDialog(intent)
         }
 
@@ -124,6 +130,21 @@ class HomeFragment : DialogFragment() {
             .create()
 
         return setupDialogButtons(dialog, items)
+    }
+
+    private fun isLimitedShizukuAction(item: ListItemEnum): Boolean {
+        return item in HIDDEN_FOR_LIMITED_SHIZUKU &&
+            NyaSettings.getWorkMode() == NyaSettings.MODE.SHIZUKU &&
+            Shizuku.pingBinder() &&
+            !ShizukuUtil.isShizukuRoot()
+    }
+
+    private fun createInsufficientPermissionDialog(item: ListItemEnum): Dialog {
+        return MaterialAlertDialogBuilder(mContext)
+            .setTitle(item.getLocalizedDisplayName(mContext))
+            .setMessage(R.string.shizuku_permission_insufficient)
+            .setPositiveButton(android.R.string.ok, null)
+            .create()
     }
 
     @SuppressLint("InflateParams")

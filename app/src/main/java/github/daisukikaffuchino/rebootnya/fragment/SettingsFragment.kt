@@ -33,6 +33,7 @@ import github.daisukikaffuchino.rebootnya.preference.IntegerSimpleMenuPreference
 import github.daisukikaffuchino.rebootnya.tile.LockScreenTileService
 import github.daisukikaffuchino.rebootnya.tile.PowerMenuTileService
 import github.daisukikaffuchino.rebootnya.utils.NyaSettings
+import github.daisukikaffuchino.rebootnya.utils.ShizukuUtil
 import github.daisukikaffuchino.rebootnya.utils.ShortcutHelper
 import github.daisukikaffuchino.rebootnya.utils.openUrlLink
 import github.daisukikaffuchino.rebootnya.utils.sendEmail
@@ -40,6 +41,7 @@ import github.daisukikaffuchino.rebootnya.utils.toHtml
 import rikka.material.app.LocaleDelegate
 import rikka.recyclerview.addEdgeSpacing
 import rikka.recyclerview.fixEdgeEffect
+import rikka.shizuku.Shizuku
 import rikka.widget.borderview.BorderRecyclerView
 import java.util.Locale
 
@@ -122,6 +124,14 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
         softRebootRelaunchDaemonsPreference.isVisible =
             NyaSettings.getSoftRebootMethod() == NyaSettings.SOFT_REBOOT_METHOD.ZYGOTE_STAGED
+        updateSoftRebootPreferencesState()
+        hideUnavailableOptionsPreference.onPreferenceChangeListener =
+            Preference.OnPreferenceChangeListener { _: Preference?, value: Any? ->
+                if (value is Boolean) {
+                    updateSoftRebootPreferencesState(hideUnavailable = value)
+                }
+                true
+            }
         softRebootMethodPreference.onPreferenceChangeListener =
             Preference.OnPreferenceChangeListener { _: Preference?, value: Any? ->
                 if (value is Int) {
@@ -253,6 +263,24 @@ class SettingsFragment : PreferenceFragmentCompat() {
             (activity as? SettingsActivity)?.openLicenseFragment()
             true
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateSoftRebootPreferencesState()
+    }
+
+    private fun updateSoftRebootPreferencesState(
+        hideUnavailable: Boolean = NyaSettings.getIsHideUnavailableOptions()
+    ) {
+        val disabled = hideUnavailable &&
+            NyaSettings.getWorkMode() == NyaSettings.MODE.SHIZUKU &&
+            Shizuku.pingBinder() &&
+            !ShizukuUtil.isShizukuRoot()
+        softRebootMethodPreference.isEnabled = !disabled
+        softRebootMethodPreference.summary =
+            if (disabled) getString(R.string.shizuku_permission_insufficient) else "%s"
+        softRebootRelaunchDaemonsPreference.isEnabled = !disabled
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
