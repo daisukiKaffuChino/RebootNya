@@ -158,6 +158,11 @@ object NyaSettings {
     }
 
     @JvmStatic
+    fun isBlackThemeEnabled(): Boolean {
+        return preferences.getBoolean("black_theme", false)
+    }
+
+    @JvmStatic
     fun getLastSelectedOption(): String? {
         return preferences.getString("last_selected_option", null)
     }

@@ -51,6 +51,7 @@ class SettingsActivity : BaseActivity() {
             rikka.material.preference.R.style.ThemeOverlay_Rikka_Material3_Preference,
             true
         )
+        applyBlackThemeOverlayIfNeeded()
 
         context = this
         binding = ActivitySettingsBinding.inflate(layoutInflater)

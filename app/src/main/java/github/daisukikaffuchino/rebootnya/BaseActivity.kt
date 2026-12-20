@@ -17,10 +17,17 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         localeDelegate.onCreate(this)
-        if (NyaSettings.preferences.getBoolean("dynamic_color", false))
+        if (NyaSettings.isUsingSystemColor())
             DynamicColors.applyToActivityIfAvailable(this)
+        applyBlackThemeOverlayIfNeeded()
         super.onCreate(savedInstanceState)
         themeChanged = computeThemeChanged()
+    }
+
+    protected fun applyBlackThemeOverlayIfNeeded() {
+        if (NyaSettings.isBlackThemeEnabled() && ResourceUtils.isNightMode(resources.configuration)) {
+            theme.applyStyle(R.style.ThemeOverlay_RebootNya_Black, true)
+        }
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -37,8 +44,9 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     private fun computeThemeChanged(): String {
-        return NyaSettings.isUsingSystemColor()
-            .toString() + ResourceUtils.isNightMode(getResources().configuration).toString()
+        return NyaSettings.isUsingSystemColor().toString() +
+            "|" + ResourceUtils.isNightMode(resources.configuration).toString() +
+            "|" + NyaSettings.isBlackThemeEnabled().toString()
     }
 
 }

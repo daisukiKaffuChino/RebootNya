@@ -90,4 +90,6 @@
     <string name="soft_reboot_relaunch_daemons_summary">グローバルマウント名前空間で停止中の lspd または Zygisk Next デーモンをタイムアウト付きで再起動します（上級者向け、デフォルトオフ）</string>
     <string name="about_soft_reboot_method">ソフトリブート方式について</string>
     <string name="about_soft_reboot_method_content">"すべての方式で Android RescueParty の起動失敗カウント（sys.rescue_boot_count / crashrecovery.rescue_boot_count。persist.sys.rescue_level は上書きしません）をリセットし、有効な独立系 Zygisk モニター（Zygisk Next、NeoZygisk、ReZygisk）へ軽量な再有効化コマンドを送信します。\n\n• Zygote（デフォルト）: ctl.restart zygote を直接実行し、Android init の onrestart アクション（FUSE クリーンアップ、音声・カメラ・メディア・ネットワークサービス）を保持したまま、画面コンポジタを動かした状態で再起動します（高速で折りたたみ端末でも比較的安全）。\n\n• SurfaceFlinger: surfaceflinger を直接再起動し、zygote の onrestart チェーンを保ったまま init から zygote へカスケード再起動します。zygote のみの再起動で画面表示やフレームワークフックが復旧しない場合に有効です。\n\n• KernelSU エミュレーション: ksud soft-reboot（KernelSU、KernelSU-Next および互換フォークで利用可能）を呼び出し、グローバルマウント名前空間で stop/start を通じてモジュールのライフサイクルを再実行します。利用できない場合や動作しない場合は自動的に Zygote にフォールバックします。注意: stop/start は zygote の onrestart フックをスキップするため、一部の折りたたみ端末ではフルリブートまでサブディスプレイが無効になることがあります。\n\n• 段階的 Zygote（モジュール互換）: zygote を停止して system_server の終了を待ってから onrestart アクションを再生し、必要に応じてグローバルマウント名前空間で停止中の lspd / Zygisk Next デーモンをタイムアウト付きで再起動した後に zygote を再起動します。"</string>
+    <string name="black_theme">ピュアブラック（ダークテーマ）</string>
+    <string name="black_theme_summary">AMOLED ディスプレイでより効果的です</string>
 </resources>

@@ -90,4 +90,6 @@
     <string name="soft_reboot_relaunch_daemons_summary">在全局挂载命名空间内带超时尝试拉起已退出的 lspd 或 Zygisk Next 守护（高级选项，默认关闭）</string>
     <string name="about_soft_reboot_method">关于软重启方式</string>
     <string name="about_soft_reboot_method_content">"所有方式都会在重启前重置 Android RescueParty 启动失败计数（sys.rescue_boot_count / crashrecovery.rescue_boot_count，不覆盖 persist.sys.rescue_level），并向已启用的独立 Zygisk 守护（Zygisk Next、NeoZygisk、ReZygisk）发送轻量级重新唤醒控制指令。\n\n• Zygote（默认）：直接执行 ctl.restart zygote，完整保留 Android init 的 onrestart 动作（FUSE 清理以及音频、相机、媒体、网络等服务）并保持显示合成器存活（速度快且对折叠屏更安全）。\n\n• SurfaceFlinger：直接重启 surfaceflinger，由 init 级联重启 zygote 并保留 zygote 的 onrestart 链。若仅重启 zygote 后画面或框架钩子未能恢复，可尝试此方式。\n\n• KernelSU 模拟软重启：调用 ksud soft-reboot（适用于 KernelSU、KernelSU-Next 及兼容分支），在全局挂载命名空间内经由 stop/start 重新执行模块生命周期阶段；不可用或未生效时自动回退至 Zygote。注意：stop/start 会跳过 zygote 的 onrestart 动作，且部分折叠屏可能无法唤醒副屏，需完整重启恢复。\n\n• 分阶段 Zygote（模块兼容）：先停止 zygote 并等待旧 system_server 退出，再重放 zygote 的 onrestart 动作（可选在全局挂载命名空间内带超时拉起已退出的 lspd 或 Zygisk Next 守护），最后重新启动 zygote。"</string>
+    <string name="black_theme">纯黑深色主题</string>
+    <string name="black_theme_summary">在 AMOLED 屏幕上效果更好</string>
 </resources>

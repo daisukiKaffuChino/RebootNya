@@ -58,6 +58,11 @@
             app:title="@string/dark_theme" />
         <rikka.material.preference.MaterialSwitchPreference
             app:defaultValue="false"
+            app:key="black_theme"
+            app:summary="@string/black_theme_summary"
+            app:title="@string/black_theme" />
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
             app:key="dynamic_color"
             app:summary="@string/require_a12"
             app:title="@string/dynamic_color" />

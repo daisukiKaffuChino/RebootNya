@@ -38,6 +38,7 @@ import github.daisukikaffuchino.rebootnya.utils.ShortcutHelper
 import github.daisukikaffuchino.rebootnya.utils.openUrlLink
 import github.daisukikaffuchino.rebootnya.utils.sendEmail
 import github.daisukikaffuchino.rebootnya.utils.toHtml
+import rikka.core.util.ResourceUtils
 import rikka.material.app.LocaleDelegate
 import rikka.recyclerview.addEdgeSpacing
 import rikka.recyclerview.fixEdgeEffect
@@ -57,6 +58,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private lateinit var devicePolicyPreference: Preference
     private lateinit var hideUnavailableOptionsPreference: TwoStatePreference
     private lateinit var dynamicColorPreference: TwoStatePreference
+    private lateinit var blackThemePreference: TwoStatePreference
     private lateinit var nightModePreference: IntegerSimpleMenuPreference
     private lateinit var languagePreference: ListPreference
     private lateinit var editTextPreference: EditTextPreference
@@ -88,6 +90,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         devicePolicyPreference = findPreference("device_policy")!!
         hideUnavailableOptionsPreference = findPreference("hide_unavailable_options")!!
         dynamicColorPreference = findPreference("dynamic_color")!!
+        blackThemePreference = findPreference("black_theme")!!
         nightModePreference = findPreference("night_mode")!!
         languagePreference = findPreference("language")!!
         editTextPreference = findPreference("edit_text")!!
@@ -157,13 +160,28 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
 
         nightModePreference.value = NyaSettings.getNightMode(context)
+        blackThemePreference.isEnabled =
+            NyaSettings.getNightMode(context) != AppCompatDelegate.MODE_NIGHT_NO
         nightModePreference.onPreferenceChangeListener =
             Preference.OnPreferenceChangeListener { _: Preference?, value: Any? ->
-                if (value is Int && NyaSettings.getNightMode(context) != value) {
-                    AppCompatDelegate.setDefaultNightMode(value)
-                    if (shouldRecreateForNightModeChange(context, value)) {
-                        recreateActivityWithFade()
+                if (value is Int) {
+                    blackThemePreference.isEnabled = value != AppCompatDelegate.MODE_NIGHT_NO
+                    if (NyaSettings.getNightMode(context) != value) {
+                        AppCompatDelegate.setDefaultNightMode(value)
+                        if (shouldRecreateForNightModeChange(context, value)) {
+                            recreateActivityWithFade()
+                        }
                     }
+                }
+                true
+            }
+        blackThemePreference.onPreferenceChangeListener =
+            Preference.OnPreferenceChangeListener { _: Preference?, value: Any? ->
+                if (value is Boolean &&
+                    NyaSettings.isBlackThemeEnabled() != value &&
+                    ResourceUtils.isNightMode(context.resources.configuration)
+                ) {
+                    recreateActivityWithFade()
                 }
                 true
             }
