@@ -11,8 +11,8 @@ android {
         applicationId = "github.daisukikaffuchino.rebootnya"
         minSdk = 28
         targetSdk = 37
-        versionCode = 260820
-        versionName = "1.9.0"
+        versionCode = 261220
+        versionName = "1.10.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
